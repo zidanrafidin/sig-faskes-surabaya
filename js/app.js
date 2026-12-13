@@ -125,8 +125,13 @@
 
   /* ---------------- tampilan awal: seluruh kota ---------------- */
   if (KEC.features.length) {
-    map.fitBounds(L.geoJSON(KEC).getBounds(), { paddingTopLeft: [10, 10], paddingBottomRight: [10, 10] });
-    if (window.innerWidth < 900) { map.setZoom(Math.max(11, map.getZoom())); }
+    var bnd = L.geoJSON(KEC).getBounds();
+    if (window.innerWidth < 900) {
+      var z0 = Math.max(11, map.getBoundsZoom(bnd, false));
+      map.setView(bnd.getCenter(), z0, { animate: false });
+    } else {
+      map.fitBounds(bnd, { paddingTopLeft: [10, 10], paddingBottomRight: [10, 10] });
+    }
   }
 
   /* ---------------- legenda ---------------- */
