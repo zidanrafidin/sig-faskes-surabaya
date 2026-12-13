@@ -126,6 +126,7 @@
   /* ---------------- tampilan awal: seluruh kota ---------------- */
   if (KEC.features.length) {
     map.fitBounds(L.geoJSON(KEC).getBounds(), { paddingTopLeft: [10, 10], paddingBottomRight: [10, 10] });
+    if (window.innerWidth < 900) { map.setZoom(Math.max(11, map.getZoom())); }
   }
 
   /* ---------------- legenda ---------------- */
